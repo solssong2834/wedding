@@ -53,10 +53,10 @@ window.WEDDING = {
 
   // 사진 설정 — 파일 이름은 images/ 폴더 기준 (tools/update_photos.py 실행 시 생성)
   photos: {
-    cover: "KakaoTalk_Photo_2026-12-03-10-08-34_012.jpg",
-    groom: "KakaoTalk_Photo_2026-12-03-10-08-39_015.jpg",
-    bride: "KakaoTalk_Photo_2026-12-03-10-08-41_016.jpg",
-    ending: "KakaoTalk_Photo_2026-12-03-10-08-46_019.jpg",
+    cover: "KakaoTalk_Photo_2026-12-04-18-13-44_001.jpg",
+    groom: "KakaoTalk_Photo_2026-12-04-18-13-47_017.jpg",
+    bride: "KakaoTalk_Photo_2026-12-04-18-13-47_020.jpg",
+    ending: "KakaoTalk_Photo_2026-12-04-18-13-49_027.jpg",
   },
 
   // 마음 전하실 곳 — 계좌를 채우면 섹션이 나타납니다
@@ -76,7 +76,7 @@ window.WEDDING = {
   },
 
   // 배경음악 (선택): 파일을 music/ 폴더에 넣고 경로 입력. 예: "music/bgm.mp3"
-  bgm: "",
+  bgm: "music/bgm.mp3",
 
   // 카카오톡 공유 버튼 (선택): Kakao Developers JavaScript 키
   kakaoKey: "",

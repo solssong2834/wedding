@@ -227,7 +227,8 @@
 
   // 배경음악
   if (W.bgm) {
-    const audio = new Audio(W.bgm); audio.loop = true; audio.volume = 0.5;
+    const audio = new Audio(); audio.preload = "none"; audio.src = W.bgm; audio.loop = true; audio.volume = 0.5;
+    $("#bgmCredit").hidden = false;
     const b = $("#bgmBtn"); b.hidden = false; b.classList.add("off");
     b.onclick = () => { if (audio.paused) { audio.play(); b.classList.remove("off"); } else { audio.pause(); b.classList.add("off"); } };
   }

@@ -26,8 +26,18 @@ def save(im, path, long_side, quality):
     im.save(path, "JPEG", quality=quality, optimize=True, progressive=True)
 
 
+def sig(p: Path) -> str:
+    st = p.stat()
+    return f"{p.relative_to(SRC)}|{st.st_size}|{st.st_mtime_ns}"
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    man_path = OUT / ".sources.json"
+    try:
+        manifest = json.loads(man_path.read_text(encoding="utf-8"))
+    except Exception:
+        manifest = {}
     THUMB.mkdir(exist_ok=True)
     srcs = sorted(p for p in SRC.iterdir() if p.suffix.lower() in EXTS)
     if not srcs:
@@ -37,19 +47,35 @@ def main():
         name = web_name(p)
         names.add(name)
         big, small = OUT / name, THUMB / name
-        if not big.exists() or big.stat().st_mtime < p.stat().st_mtime:
+        if not big.exists() or not small.exists() or manifest.get(name) != sig(p):
             im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
             save(im, big, 1800, 82)
             save(im, small, 700, 78)
+            manifest[name] = sig(p)
             print("  변환:", name)
         with Image.open(big) as im:
             gallery.append({"src": name, "w": im.width, "h": im.height})
+    # 사진/대표/ : 갤러리에는 안 나오고 표지·신랑·신부 등에만 쓰는 사진
+    extra = SRC / "대표"
+    if extra.is_dir():
+        for p in sorted(x for x in extra.iterdir() if x.suffix.lower() in EXTS):
+            name = web_name(p)
+            names.add(name)
+            big = OUT / name
+            if not big.exists() or not (THUMB / name).exists() or manifest.get(name) != sig(p):
+                im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
+                save(im, big, 1800, 82)
+                save(im, THUMB / name, 700, 78)
+                manifest[name] = sig(p)
+                print("  변환(대표):", name)
     # 사진/ 에서 지운 사진은 images/ 에서도 정리
     for d in (OUT, THUMB):
         for f in d.glob("*.jpg"):
             if f.name not in names and f.name != "og.jpg":
                 f.unlink()
+                manifest.pop(f.name, None)
                 print("  삭제:", f.name)
+    man_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=0), encoding="utf-8")
     (OUT / "gallery.js").write_text(
         "// 자동 생성 파일 — tools/update_photos.py 가 만듭니다. 직접 고치지 마세요.\n"
         "window.GALLERY = " + json.dumps(gallery, ensure_ascii=False, indent=1) + ";\n",

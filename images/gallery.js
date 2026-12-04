@@ -1,367 +1,347 @@
 // 자동 생성 파일 — tools/update_photos.py 가 만듭니다. 직접 고치지 마세요.
 window.GALLERY = [
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-26_001.jpg",
+  "src": "01.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-27_002.jpg",
+  "src": "02.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-27_003.jpg",
+  "src": "03.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-27_004.jpg",
+  "src": "04.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-27_005.jpg",
+  "src": "05.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_006.jpg",
+  "src": "06.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_007.jpg",
+  "src": "07.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_008.jpg",
+  "src": "08.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_009.jpg",
+  "src": "09.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_010.jpg",
+  "src": "10.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-28_011.jpg",
+  "src": "11.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_012.jpg",
+  "src": "12.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_013.jpg",
+  "src": "13.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_014.jpg",
+  "src": "14.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_015.jpg",
+  "src": "15.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_016.jpg",
+  "src": "16.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-29_017.jpg",
+  "src": "17.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_018.jpg",
+  "src": "18.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_019.jpg",
+  "src": "19.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_020.jpg",
+  "src": "20.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_021.jpg",
+  "src": "21.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_022.jpg",
+  "src": "22.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-30_023.jpg",
+  "src": "23.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_024.jpg",
+  "src": "24.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_025.jpg",
+  "src": "25.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_026.jpg",
+  "src": "26.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_027.jpg",
+  "src": "27.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_028.jpg",
+  "src": "28.jpg",
+  "w": 1200,
+  "h": 1800
+ },
+ {
+  "src": "29.jpg",
+  "w": 1200,
+  "h": 1800
+ },
+ {
+  "src": "30.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-31_029.jpg",
+  "src": "31.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-32_030.jpg",
+  "src": "32.jpg",
   "w": 1800,
   "h": 1200
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-44_001.jpg",
+  "src": "33.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-44_002.jpg",
+  "src": "34.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-45_003.jpg",
+  "src": "35.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-45_004.jpg",
+  "src": "36.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-45_005.jpg",
+  "src": "37.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-45_006.jpg",
+  "src": "38.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-45_007.jpg",
+  "src": "39.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_008.jpg",
+  "src": "40.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_009.jpg",
+  "src": "41.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_010.jpg",
+  "src": "42.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_011.jpg",
+  "src": "43.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_012.jpg",
+  "src": "44.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-46_013.jpg",
+  "src": "45.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_014.jpg",
+  "src": "46.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_015.jpg",
+  "src": "47.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_016.jpg",
+  "src": "48.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_017.jpg",
+  "src": "49.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_018.jpg",
+  "src": "50.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_019.jpg",
+  "src": "51.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-47_020.jpg",
+  "src": "52.jpg",
+  "w": 1350,
+  "h": 1800
+ },
+ {
+  "src": "53.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_021.jpg",
+  "src": "54.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_022.jpg",
+  "src": "55.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_023.jpg",
+  "src": "56.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_024.jpg",
+  "src": "57.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_025.jpg",
+  "src": "58.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-48_026.jpg",
+  "src": "59.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-49_027.jpg",
+  "src": "60.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-49_028.jpg",
+  "src": "61.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-49_029.jpg",
+  "src": "62.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-13-49_030.jpg",
+  "src": "63.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-23_001.jpg",
+  "src": "64.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-23_002.jpg",
+  "src": "65.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-23_003.jpg",
+  "src": "66.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-23_004.jpg",
+  "src": "67.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-24_005.jpg",
+  "src": "68.jpg",
   "w": 1200,
   "h": 1800
  },
  {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-24_006.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-24_007.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-24_008.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-24_009.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-25_010.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-25_011.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-25_012.jpg",
-  "w": 1200,
-  "h": 1800
- },
- {
-  "src": "KakaoTalk_Photo_2026-12-04-18-21-25_013.jpg",
+  "src": "69.jpg",
   "w": 1200,
   "h": 1800
  }

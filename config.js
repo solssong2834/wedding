@@ -71,7 +71,7 @@ window.WEDDING = {
 
   rsvp: {
     // Google Apps Script 웹앱 주소 (rsvp/README 참고). 비워두면 제출 시 안내만 뜹니다.
-    endpoint: "",
+    endpoint: "https://script.google.com/macros/s/AKfycbykImwRJMWyJcz5MoBWC-9H1sCH4n4dnw5BJqIyGmEp_IsUYwyiiENFlQ2h2aci0svaFg/exec",
     deadline: "2027년 4월 20일",
   },
 

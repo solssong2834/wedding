@@ -55,7 +55,7 @@ window.WEDDING = {
   photos: {
     cover: "KakaoTalk_Photo_2026-12-04-18-13-44_001.jpg",
     groom: "KakaoTalk_Photo_2026-12-04-18-13-47_017.jpg",
-    bride: "KakaoTalk_Photo_2026-12-04-18-13-47_020.jpg",
+    bride: "KakaoTalk_Photo_2026-12-04-18-13-48_021.jpg",
     ending: "KakaoTalk_Photo_2026-12-04-18-13-49_027.jpg",
   },
 

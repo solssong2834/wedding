@@ -56,7 +56,18 @@ def main():
         encoding="utf-8",
     )
     make_og(names)
+    stamp_version()
     print(f"완료: 사진 {len(gallery)}장")
+
+
+def stamp_version():
+    """휴대폰에 예전 파일이 남아 섞이지 않도록 index.html 의 파일 주소에 버전 번호를 붙입니다."""
+    import time
+    html = ROOT / "index.html"
+    v = time.strftime("%Y%m%d%H%M")
+    s = re.sub(r'((?:src|href)="(?:config\.js|app\.js|style\.css|images/gallery\.js))(?:\?v=\w+)?"',
+               rf'\1?v={v}"', html.read_text(encoding="utf-8"))
+    html.write_text(s, encoding="utf-8")
 
 
 def make_og(names):

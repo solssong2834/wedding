@@ -15,14 +15,82 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612041854">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Mrs+Saint+Delafield&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612050948">
 </head>
 <body>
+<!-- 첫 진입 모션: 봉투 열기 (config.js 의 intro: false 로 끌 수 있음) -->
+<div class="intro" id="intro" hidden>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="청첩장 열기">
+    <div class="env-text">
+      <p class="en n">Rakjun &amp; Eunsong</p>
+      <p class="en d">Wednesday, May 5, 2027</p>
+    </div>
+    <div class="ebox e-back"></div>
+    <div class="e-clip" id="envClip"><div class="env-card" id="envCard"></div></div>
+    <div class="ebox e-flap"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L100,0 L50,41 Z" fill="#f6f1ea"/><path d="M0,0 L50,41 L100,0" fill="none" stroke="#d6ccbf" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="ebox e-front"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L50,30 L100,0 L100,70 L0,70 Z" fill="#f1ebe3"/>
+      <path d="M0,0 L50,30 L100,0" fill="none" stroke="#ddd3c6" stroke-width=".35" vector-effect="non-scaling-stroke"/>
+      <path d="M0,70 L50,36 L100,70" fill="none" stroke="#ddd3c6" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="ebox e-seal">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b8434f"/><stop offset=".6" stop-color="#8e2f3a"/><stop offset="1" stop-color="#6a1d27"/></radialGradient></defs>
+      <path d="M60 6c9 0 12 6 20 8s15-1 20 6 1 13 4 20 9 11 8 20-8 11-9 19 4 15-2 21-13 3-20 6-10 9-21 9-13-6-21-8-15 2-20-5-1-13-4-20-9-11-8-20 8-11 9-19-4-15 2-21 13-3 20-6 9-9 20-9z" fill="url(#wax)"/>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#5e1922" stroke-opacity=".45" stroke-width="2"/>
+      <circle cx="60" cy="60" r="31" fill="none" stroke="#d98a92" stroke-opacity=".35" stroke-width="1"/>
+      <text x="60" y="70" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="#5a1720" fill-opacity=".85">R&amp;E</text>
+    </svg>
+    </div>
+    <p class="env-hint">터치하여 열어보세요</p>
+  </div>
+</div>
 <main class="page">
 
   <!-- 표지 -->
-  <section class="hero">
+  <!-- 첫 화면 (종이 청첩장 7번 디자인 이미지) — heroStyle: "card" -->
+  <section class="hero-card" id="heroCard" hidden><img id="heroCardImg" alt="최락준 이은송 결혼합니다"></section>
+
+  <!-- 첫 화면 (필기체 디자인) — config.js 의 heroStyle: "script" 일 때 -->
+  <section class="hero-script" id="heroScript" hidden>
+    <p class="hs-title">Wedding</p>
+    <div class="hs-photo"><img id="heroScriptImg" alt="신랑 신부 사진"></div>
+    <p class="hs-cap">Rakjun · Eunsong &nbsp;|&nbsp; 2027.05.05</p>
+    <p class="hs-sub"><span data-f="dateText"></span><br><span data-f="venue.name"></span> <span data-f="venue.hall"></span></p>
+  </section>
+
+  <!-- 첫 화면 (올리브 아치 · 종이 청첩장 1번과 세트) — heroStyle: "arch" -->
+  <section class="hero-arch" id="heroArch" hidden>
+    <div class="ha-top"><span>SAVE</span><span>THE</span><span>DATE</span></div>
+    <div class="ha-mid">
+      <div class="ha-photo">
+        <svg class="ha-arc" viewBox="0 0 140 80" aria-hidden="true"><path id="haArcPath" d="M8,70 A62,62 0 0 1 132,70" fill="none"/>
+          <text text-anchor="middle" font-size="10.5" letter-spacing="1"><textPath href="#haArcPath" startOffset="50%">RAKJUN <tspan class="star">✦</tspan> EUNSONG</textPath></text></svg>
+        <div class="ha-img"><img id="heroArchImg" alt="신랑 신부 사진"></div>
+        <p class="ha-side l">We're getting married</p><p class="ha-side r">We're getting married</p>
+      </div>
+    </div>
+    <p class="ha-date">27 . 05 . 05</p>
+    <p class="ha-venue">SEOUL SHILLA HOTEL · YEONGBINGWAN</p>
+    <svg class="ha-hall" viewBox="0 0 300 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 영빈관 (한옥 팔작지붕) 선화 -->
+      <path stroke-width="1.1" d="M14,40 Q30,47 62,46 L238,46 Q270,47 286,40"/>
+      <path stroke-width="1.1" d="M14,40 Q50,33 92,22 M286,40 Q250,33 208,22"/>
+      <path stroke-width="1.1" d="M92,22 L208,22 M100,22 L116,10 L184,10 L200,22"/>
+      <path stroke-width="1.3" d="M106,9 Q110,11 118,10 L182,10 Q190,11 194,9"/>
+      <path stroke-width=".5" opacity=".6" d="M70,44 L74,33 M86,45 L89,30 M102,45 L104,26 M118,45 L119,24 M134,45 L134,24 M150,45 L150,24 M166,45 L166,24 M182,45 L181,24 M198,45 L196,26 M214,45 L211,30 M230,44 L226,33"/>
+      <path stroke-width="1" d="M56,50 L244,50 M58,50 L58,54 L242,54 L242,50"/>
+      <path stroke-width=".9" d="M66,54 V76 M88,54 V76 M110,54 V76 M132,54 V76 M168,54 V76 M190,54 V76 M212,54 V76 M234,54 V76"/>
+      <path stroke-width=".5" opacity=".55" d="M70,58 H84 M70,72 H84 M92,58 H106 M92,72 H106 M114,58 H128 M114,72 H128 M172,58 H186 M172,72 H186 M194,58 H208 M194,72 H208 M216,58 H230 M216,72 H230 M136,58 H164"/>
+      <path stroke-width="1" d="M46,76 H254 M42,80 H258"/>
+      <path stroke-width=".9" d="M128,80 L124,84 H176 L172,80 M124,84 L120,88 H180 L176,84"/>
+      <path stroke-width=".9" d="M4,88 H296"/>
+      <path stroke-width=".8" opacity=".8" d="M22,88 V70 M22,74 Q12,72 6,76 Q14,66 22,68 Q30,62 36,66 Q30,70 22,70 M22,64 Q14,60 10,62 Q18,54 26,58 Q32,56 34,60 M278,88 V68 M278,72 Q288,70 294,74 Q286,64 278,66 Q270,60 264,64 Q270,68 278,68 M278,62 Q286,58 290,60 Q282,52 274,56 Q268,54 266,58"/>
+    </svg>
+  </section>
+
+  <section class="hero" id="heroPhoto">
     <img class="hero-img" id="coverImg" alt="신랑 신부 사진">
     <div class="hero-shade"></div>
     <div class="hero-text">
@@ -165,8 +233,8 @@
 <button class="bgm" id="bgmBtn" hidden aria-label="배경음악">♪</button>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=202612041854"></script>
-<script src="images/gallery.js?v=202612041854"></script>
-<script src="app.js?v=202612041854"></script>
+<script src="config.js?v=202612050948"></script>
+<script src="images/gallery.js?v=202612050948"></script>
+<script src="app.js?v=202612050948"></script>
 </body>
 </html>

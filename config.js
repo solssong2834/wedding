@@ -52,7 +52,14 @@ window.WEDDING = {
   },
 
   // 사진 설정 — 파일 이름은 images/ 폴더 기준 (tools/update_photos.py 실행 시 생성)
+  // 첫 화면 디자인
+  //   "card"   = 종이 청첩장 7번 디자인 이미지 (images/design/hero.jpg, tools/make_print.py 로 생성)
+  //   "script" = 필기체 Wedding + 19번 사진
+  //   "photo"  = 표지 사진(cover) 전체 화면 + 이름
+  heroStyle: "photo",
+
   photos: {
+    heroScript: "19.jpg",
     cover: "33.jpg",
     groom: "47.jpg",
     bride: "51.jpg",
@@ -74,6 +81,11 @@ window.WEDDING = {
     endpoint: "https://script.google.com/macros/s/AKfycbykImwRJMWyJcz5MoBWC-9H1sCH4n4dnw5BJqIyGmEp_IsUYwyiiENFlQ2h2aci0svaFg/exec",
     deadline: "2027년 4월 20일",
   },
+
+  // 첫 진입 모션: 왁스 씰 봉투를 터치하면 첫 화면 카드가 나와 펼쳐짐 (false 로 끄기)
+  intro: true,
+  // 봉투를 열 때 배경음악 자동 재생 (휴대폰은 터치가 있어야 소리 재생이 허용됨)
+  bgmOnOpen: true,
 
   // 배경음악 (선택): 파일을 music/ 폴더에 넣고 경로 입력. 예: "music/bgm.mp3"
   bgm: "music/bgm.mp3",

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>최락준 ♥ 이은송 결혼합니다</title>
+<meta name="description" content="2027년 5월 5일 수요일 오후 6시, 서울신라호텔 영빈관">
+<!-- 링크 미리보기 (카카오톡·문자). tools/set_url.py 가 주소를 채웁니다 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="최락준 ♥ 이은송 결혼합니다">
+<meta property="og:description" content="2027년 5월 5일 수요일 오후 6시 · 서울신라호텔 영빈관">
+<meta property="og:image" content="https://solssong2834.github.io/wedding/images/og.jpg">
+<meta property="og:url" content="https://solssong2834.github.io/wedding/b/">
+<meta name="theme-color" content="#fbfaf4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Mrs+Saint+Delafield&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=202612050948">
+</head>
+<body>
+<!-- 첫 진입 모션: 봉투 열기 (config.js 의 intro: false 로 끌 수 있음) -->
+<div class="intro" id="intro" hidden>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="청첩장 열기">
+    <div class="env-text">
+      <p class="en n">Rakjun &amp; Eunsong</p>
+      <p class="en d">Wednesday, May 5, 2027</p>
+    </div>
+    <div class="ebox e-back"></div>
+    <div class="e-clip" id="envClip"><div class="env-card" id="envCard"></div></div>
+    <div class="ebox e-flap"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L100,0 L50,41 Z" fill="#f6f1ea"/><path d="M0,0 L50,41 L100,0" fill="none" stroke="#d6ccbf" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="ebox e-front"><svg viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,0 L50,30 L100,0 L100,70 L0,70 Z" fill="#f1ebe3"/>
+      <path d="M0,0 L50,30 L100,0" fill="none" stroke="#ddd3c6" stroke-width=".35" vector-effect="non-scaling-stroke"/>
+      <path d="M0,70 L50,36 L100,70" fill="none" stroke="#ddd3c6" stroke-width=".35" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="ebox e-seal">
+    <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <defs><radialGradient id="wax" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b8434f"/><stop offset=".6" stop-color="#8e2f3a"/><stop offset="1" stop-color="#6a1d27"/></radialGradient></defs>
+      <path d="M60 6c9 0 12 6 20 8s15-1 20 6 1 13 4 20 9 11 8 20-8 11-9 19 4 15-2 21-13 3-20 6-10 9-21 9-13-6-21-8-15 2-20-5-1-13-4-20-9-11-8-20 8-11 9-19-4-15 2-21 13-3 20-6 9-9 20-9z" fill="url(#wax)"/>
+      <circle cx="60" cy="60" r="34" fill="none" stroke="#5e1922" stroke-opacity=".45" stroke-width="2"/>
+      <circle cx="60" cy="60" r="31" fill="none" stroke="#d98a92" stroke-opacity=".35" stroke-width="1"/>
+      <text x="60" y="70" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="#5a1720" fill-opacity=".85">R&amp;E</text>
+    </svg>
+    </div>
+    <p class="env-hint">터치하여 열어보세요</p>
+  </div>
+</div>
+<main class="page">
+
+  <!-- 표지 -->
+  <!-- 첫 화면 (종이 청첩장 7번 디자인 이미지) — heroStyle: "card" -->
+  <section class="hero-card" id="heroCard" hidden><img id="heroCardImg" alt="최락준 이은송 결혼합니다"></section>
+
+  <!-- 첫 화면 (필기체 디자인) — config.js 의 heroStyle: "script" 일 때 -->
+  <section class="hero-script" id="heroScript" hidden>
+    <p class="hs-title">Wedding</p>
+    <div class="hs-photo"><img id="heroScriptImg" alt="신랑 신부 사진"></div>
+    <p class="hs-cap">Rakjun · Eunsong &nbsp;|&nbsp; 2027.05.05</p>
+    <p class="hs-sub"><span data-f="dateText"></span><br><span data-f="venue.name"></span> <span data-f="venue.hall"></span></p>
+  </section>
+
+  <!-- 첫 화면 (올리브 아치 · 종이 청첩장 1번과 세트) — heroStyle: "arch" -->
+  <section class="hero-arch" id="heroArch" hidden>
+    <div class="ha-top"><span>SAVE</span><span>THE</span><span>DATE</span></div>
+    <div class="ha-mid">
+      <div class="ha-photo">
+        <svg class="ha-arc" viewBox="0 0 140 80" aria-hidden="true"><path id="haArcPath" d="M8,70 A62,62 0 0 1 132,70" fill="none"/>
+          <text text-anchor="middle" font-size="10.5" letter-spacing="1"><textPath href="#haArcPath" startOffset="50%">RAKJUN <tspan class="star">✦</tspan> EUNSONG</textPath></text></svg>
+        <div class="ha-img"><img id="heroArchImg" alt="신랑 신부 사진"></div>
+        <p class="ha-side l">We're getting married</p><p class="ha-side r">We're getting married</p>
+      </div>
+    </div>
+    <p class="ha-date">27 . 05 . 05</p>
+    <p class="ha-venue">SEOUL SHILLA HOTEL · YEONGBINGWAN</p>
+    <svg class="ha-hall" viewBox="0 0 300 92" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 영빈관 (한옥 팔작지붕) 선화 -->
+      <path stroke-width="1.1" d="M14,40 Q30,47 62,46 L238,46 Q270,47 286,40"/>
+      <path stroke-width="1.1" d="M14,40 Q50,33 92,22 M286,40 Q250,33 208,22"/>
+      <path stroke-width="1.1" d="M92,22 L208,22 M100,22 L116,10 L184,10 L200,22"/>
+      <path stroke-width="1.3" d="M106,9 Q110,11 118,10 L182,10 Q190,11 194,9"/>
+      <path stroke-width=".5" opacity=".6" d="M70,44 L74,33 M86,45 L89,30 M102,45 L104,26 M118,45 L119,24 M134,45 L134,24 M150,45 L150,24 M166,45 L166,24 M182,45 L181,24 M198,45 L196,26 M214,45 L211,30 M230,44 L226,33"/>
+      <path stroke-width="1" d="M56,50 L244,50 M58,50 L58,54 L242,54 L242,50"/>
+      <path stroke-width=".9" d="M66,54 V76 M88,54 V76 M110,54 V76 M132,54 V76 M168,54 V76 M190,54 V76 M212,54 V76 M234,54 V76"/>
+      <path stroke-width=".5" opacity=".55" d="M70,58 H84 M70,72 H84 M92,58 H106 M92,72 H106 M114,58 H128 M114,72 H128 M172,58 H186 M172,72 H186 M194,58 H208 M194,72 H208 M216,58 H230 M216,72 H230 M136,58 H164"/>
+      <path stroke-width="1" d="M46,76 H254 M42,80 H258"/>
+      <path stroke-width=".9" d="M128,80 L124,84 H176 L172,80 M124,84 L120,88 H180 L176,84"/>
+      <path stroke-width=".9" d="M4,88 H296"/>
+      <path stroke-width=".8" opacity=".8" d="M22,88 V70 M22,74 Q12,72 6,76 Q14,66 22,68 Q30,62 36,66 Q30,70 22,70 M22,64 Q14,60 10,62 Q18,54 26,58 Q32,56 34,60 M278,88 V68 M278,72 Q288,70 294,74 Q286,64 278,66 Q270,60 264,64 Q270,68 278,68 M278,62 Q286,58 290,60 Q282,52 274,56 Q268,54 266,58"/>
+    </svg>
+  </section>
+
+  <section class="hero" id="heroPhoto">
+    <img class="hero-img" id="coverImg" alt="신랑 신부 사진">
+    <div class="hero-shade"></div>
+    <div class="hero-text">
+      <p class="hero-date en">2027 . 05 . 05</p>
+      <h1 class="hero-names"><span data-f="groom.name"></span><i>&amp;</i><span data-f="bride.name"></span></h1>
+      <p class="hero-sub"><span data-f="dateText"></span><br><span data-f="venue.name"></span> <span data-f="venue.hall"></span></p>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <!-- 인사말 -->
+  <section class="sec reveal">
+    <p class="eyebrow en">Invitation</p>
+    <h2 class="title" data-f="greeting.title"></h2>
+    <p class="greeting" data-f="greeting.body"></p>
+    <div class="families">
+      <p><span data-f="groom.father"></span> · <span data-f="groom.mother"></span><small>의</small> <span data-f="groom.order"></span> <b data-f="groom.first"></b></p>
+      <p><span data-f="bride.father"></span> · <span data-f="bride.mother"></span><small>의</small> <span data-f="bride.order"></span> <b data-f="bride.first"></b></p>
+    </div>
+    <button class="btn ghost" id="openContact" hidden>연락하기</button>
+  </section>
+
+  <!-- 신랑 신부 -->
+  <section class="sec couple reveal">
+    <figure><img id="groomImg" alt="신랑" loading="lazy"><figcaption><small>신랑</small><b data-f="groom.name"></b></figcaption></figure>
+    <figure><img id="brideImg" alt="신부" loading="lazy"><figcaption><small>신부</small><b data-f="bride.name"></b></figcaption></figure>
+  </section>
+
+  <!-- 예식 일시 -->
+  <section class="sec tint reveal">
+    <p class="eyebrow en">Wedding Day</p>
+    <h2 class="title" data-f="dateText"></h2>
+    <div class="calendar" id="calendar"></div>
+    <div class="countdown" id="countdown"></div>
+    <p class="dday" id="dday"></p>
+    <div class="row-btns">
+      <button class="btn ghost small" id="addCal">캘린더에 추가</button>
+    </div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="sec reveal">
+    <p class="eyebrow en">Gallery</p>
+    <h2 class="title">우리의 순간</h2>
+    <div class="gallery" id="gallery"></div>
+    <button class="btn ghost" id="moreGallery" hidden>사진 더보기</button>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="sec tint reveal">
+    <p class="eyebrow en">Location</p>
+    <h2 class="title">오시는 길</h2>
+    <p class="venue-name"><span data-f="venue.name"></span> <span data-f="venue.hall"></span></p>
+    <p class="venue-addr"><span data-f="venue.address"></span> <button class="link" id="copyAddr">주소 복사</button></p>
+    <p class="venue-tel"><a id="venueTel"></a></p>
+    <div class="map"><iframe id="mapFrame" title="지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <div class="map-btns">
+      <a id="naverMap" target="_blank" rel="noopener"><span class="dot naver"></span>네이버 지도</a>
+      <a id="kakaoMap" target="_blank" rel="noopener"><span class="dot kakao"></span>카카오맵</a>
+      <a id="tmap"><span class="dot tmap"></span>티맵</a>
+    </div>
+    <dl class="transport" id="transport"></dl>
+  </section>
+
+  <!-- 참석 의사 -->
+  <section class="sec reveal" id="rsvp">
+    <p class="eyebrow en">R.S.V.P.</p>
+    <h2 class="title">참석 의사 전달</h2>
+    <p class="desc">축하의 마음으로 참석해 주시는 모든 분들을<br>정성껏 모실 수 있도록 참석 여부를 알려주세요.<br><small id="rsvpDeadline"></small></p>
+    <form class="rsvp" id="rsvpForm" novalidate>
+      <div class="seg" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="side" value="신랑측" checked><span>신랑측</span></label>
+        <label><input type="radio" name="side" value="신부측"><span>신부측</span></label>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="참석 여부">
+        <label><input type="radio" name="attend" value="참석" checked><span>참석할게요</span></label>
+        <label><input type="radio" name="attend" value="불참"><span>마음만 전할게요</span></label>
+      </div>
+      <label class="field"><span>성함</span><input name="name" required maxlength="30" autocomplete="name" placeholder="성함을 입력해 주세요"></label>
+      <div class="if-attend">
+        <label class="field"><span>참석 인원 <small>(본인 포함)</small></span>
+          <select name="count"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+        <div class="field"><span>식사 여부</span>
+          <div class="seg small">
+            <label><input type="radio" name="meal" value="예정" checked><span>예정</span></label>
+            <label><input type="radio" name="meal" value="안 함"><span>안 함</span></label>
+            <label><input type="radio" name="meal" value="미정"><span>미정</span></label>
+          </div>
+        </div>
+      </div>
+      <label class="field"><span>연락처 <small>(선택)</small></span><input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000"></label>
+      <label class="field"><span>전하실 말씀 <small>(선택)</small></span><textarea name="message" rows="3" maxlength="300" placeholder="축하 메시지를 남겨주세요"></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn solid" type="submit">참석 의사 보내기</button>
+      <p class="form-msg" id="rsvpMsg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- 마음 전하실 곳 -->
+  <section class="sec tint reveal" id="accountSec" hidden>
+    <p class="eyebrow en">With Heart</p>
+    <h2 class="title">마음 전하실 곳</h2>
+    <p class="desc">참석이 어려우신 분들을 위해 기재하였습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+    <div id="accounts"></div>
+  </section>
+
+  <!-- 마무리 -->
+  <section class="ending reveal">
+    <img id="endingImg" alt="" loading="lazy">
+    <div class="ending-text">
+      <p class="en">Thank you</p>
+      <p>함께해 주셔서 감사합니다</p>
+    </div>
+  </section>
+
+  <section class="sec share">
+    <button class="btn solid kakao" id="shareKakao" hidden>카카오톡으로 공유하기</button>
+    <button class="btn ghost" id="shareLink">링크 공유하기</button>
+  </section>
+
+  <footer class="foot en">Rakjun &amp; Eunsong · 2027<small id="bgmCredit" hidden>BGM · Erik Satie, Gymnopédie No.1 (Musopen, Public Domain)</small></footer>
+</main>
+
+<!-- 연락하기 -->
+<dialog class="sheet" id="contactSheet">
+  <h3>연락하기</h3>
+  <div id="contacts"></div>
+  <button class="btn ghost" data-close>닫기</button>
+</dialog>
+
+<!-- 사진 크게 보기 -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="닫기">×</button>
+  <button class="lb-prev" aria-label="이전">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-next" aria-label="다음">›</button>
+  <p class="lb-count" id="lbCount"></p>
+</div>
+
+<button class="bgm" id="bgmBtn" hidden aria-label="배경음악">♪</button>
+<div class="toast" id="toast"></div>
+
+<script src="config.js?v=202612050948"></script>
+<script src="b/variant.js"></script>
+<script src="images/gallery.js?v=202612050948"></script>
+<script src="app.js?v=202612050948"></script>
+</body>
+</html>

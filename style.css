@@ -168,3 +168,93 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .hero-img, .hero-text { animation: none; } }
 .foot small { display: block; margin-top: 6px; font-size: 10px; letter-spacing: .04em; opacity: .8; }
+
+/* 첫 화면 — 필기체 디자인 */
+.hero-script { position: relative; height: 100svh; min-height: 620px; max-height: 900px; background: #f5f4f1; display: flex; flex-direction: column; align-items: center; padding: 0 26px 34px; color: #2b2b2b; }
+.hs-title { font-family: "Mrs Saint Delafield", cursive; font-size: clamp(84px, 27vw, 118px); line-height: 1; margin-top: max(26px, 4svh); margin-bottom: -38px; position: relative; z-index: 2; animation: up 1.6s .2s ease both; }
+.hs-photo { width: 100%; flex: 1; min-height: 0; overflow: hidden; animation: up 1.4s ease both; }
+.hs-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 100%; }
+.hs-cap { margin-top: 22px; font-family: "Jost", sans-serif; font-weight: 300; font-size: 14px; letter-spacing: .16em; color: #666; }
+.hs-sub { margin-top: 10px; font-size: 13px; line-height: 1.7; text-align: center; color: #888; }
+
+/* 첫 화면 — 디자인 이미지 */
+.hero-card { background: #ece4dc; }
+.hero-card img { width: 100%; height: auto; animation: fadein 1.4s ease both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── 첫 진입: 왁스 씰 봉투 ───────────────────────────
+   봉투를 열면 첫 화면을 축소한 카드가 올라오고, 봉투가 내려가며 카드가 그대로 첫 화면이 됨 */
+body.intro-on { overflow: hidden; }
+body.intro-on .hero-img, body.intro-on .hero-text { animation-play-state: paused; }
+.intro { position: fixed; inset: 0; z-index: 100; display: flex; justify-content: center; transition: opacity .4s ease; }
+.intro.done { opacity: 0; }
+.env { position: relative; width: min(100vw, 440px); height: 100svh; overflow: hidden; cursor: pointer; perspective: 1600px; -webkit-tap-highlight-color: transparent; outline: none; background: #f6f2ec; }
+.env::before { content: ""; position: absolute; inset: 0; opacity: .3; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.ebox { position: absolute; left: 6%; width: 88%; top: 50%; aspect-ratio: 10 / 7; transition: transform .9s cubic-bezier(.6,0,.35,1), opacity .7s ease .15s; }
+.ebox svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.e-back { z-index: 1; background: linear-gradient(#e0d6c9, #e9e2d7); box-shadow: 0 14px 34px rgba(80,60,40,.16); }
+.e-clip { position: absolute; inset: 0; z-index: 2; clip-path: inset(0 0 var(--cb, 0) 0); }
+.intro.expand .e-clip { transition: clip-path .95s cubic-bezier(.65,0,.25,1); }
+.env-card { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--bg); transform-origin: 0 0;
+  transform: translate(var(--x), var(--y0)) scale(var(--s)); box-shadow: 0 -6px 30px rgba(60,40,30,.16); }
+.env-card::after { content: ""; position: absolute; inset: 0; border: 22px solid #fbf8f3; pointer-events: none; }
+.env-card .hero, .env-card section { min-height: 0 !important; max-height: none !important; }
+.env-card * { animation: none !important; }
+.env-card .hero-img { transform: scale(1.08); }
+.env-card .hero-text, .env-card .scroll-hint { visibility: hidden; }
+.e-flap { z-index: 4; transform-origin: 50% 0; transform: rotateX(0deg); transition: transform .85s cubic-bezier(.5,0,.3,1) .3s, z-index 0s linear .72s, opacity .7s ease .15s; filter: drop-shadow(0 3px 4px rgba(80,60,40,.12)); }
+.e-front { z-index: 3; filter: drop-shadow(0 -1px 3px rgba(80,60,40,.08)); }
+.e-flap::after, .e-front::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.e-flap::after { clip-path: polygon(0 0, 100% 0, 50% 58.6%); }
+.e-front::after { clip-path: polygon(0 0, 50% 42.9%, 100% 0, 100% 100%, 0 100%); }
+.e-seal { z-index: 5; pointer-events: none; }
+.ebox .seal { position: absolute; left: 50%; top: 58.6%; width: 78px; height: 78px; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 5px rgba(70,20,25,.35)); transition: transform .45s cubic-bezier(.5,-.4,.6,1), opacity .35s ease .1s; animation: sealIn 1s cubic-bezier(.2,.9,.3,1.3) .3s both; }
+@keyframes sealIn { from { transform: translate(-50%, -50%) scale(1.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.env-text { position: absolute; z-index: 1; left: 0; right: 0; top: 25%; text-align: center; color: #4a3d38; transition: opacity .5s ease; }
+.env-text .n { font-size: 32px; font-style: italic; letter-spacing: .02em; }
+.env-text .d { font-size: 17px; margin-top: 6px; color: #6f625b; }
+.env-hint { position: absolute; left: 0; right: 0; bottom: 7%; text-align: center; font-family: var(--sans); font-size: 12px; color: #9a8d84; letter-spacing: .1em; animation: hint2 2s ease-in-out infinite; transition: opacity .4s; }
+@keyframes hint2 { 50% { opacity: .35; } }
+/* 열기 */
+.intro.open .ebox .seal { animation: none; transform: translate(-50%, -50%) scale(1.25) rotate(-12deg); opacity: 0; }
+.intro.open .env-text, .intro.open .env-hint { opacity: 0; animation: none; }
+.intro.open .e-flap { transform: rotateX(180deg); z-index: 1; }
+.intro.open .env-card { transform: translate(var(--x), var(--y1)) scale(var(--s)); transition: transform 1.2s cubic-bezier(.3,.7,.25,1) .95s; }
+/* 카드가 첫 화면으로 펼쳐지고 봉투는 내려감 */
+.intro.expand .ebox { transform: translateY(70%); opacity: 0; }
+.intro.expand .e-flap { transform: translateY(70%) rotateX(180deg); }
+.intro.expand .e-clip { clip-path: inset(0 0 0 0); }
+.intro.expand .env-card { transform: none; box-shadow: none; transition: transform .95s cubic-bezier(.65,0,.25,1), box-shadow .6s ease; }
+.intro.expand .env-card::after { border-width: 0; transition: border-width .95s cubic-bezier(.65,0,.25,1); }
+@media (prefers-reduced-motion: reduce) { .intro, .intro * { transition-duration: .01s !important; transition-delay: 0s !important; animation: none !important; } }
+
+/* 첫 화면 — 올리브 아치 (heroStyle: "arch") */
+.hero-arch { position: relative; height: 100svh; min-height: 620px; max-height: 900px; background: #fbfaf4; color: #66753a; display: flex; flex-direction: column; align-items: center; padding: max(28px, 4.5svh) 30px max(26px, 4svh); }
+.ha-top { width: 72%; display: flex; justify-content: space-between; font: 300 12px "Jost", sans-serif; letter-spacing: .38em; }
+.ha-mid { flex: 1; min-height: 0; width: 100%; display: flex; align-items: flex-end; justify-content: center; padding-top: 16%; }
+.ha-photo { position: relative; width: 64%; height: 100%; max-height: 118vw; }
+.ha-img { width: 100%; height: 100%; border-radius: 999px 999px 0 0; overflow: hidden; }
+.ha-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.ha-arc { position: absolute; left: -20%; width: 140%; top: 0; transform: translateY(-25%); overflow: visible; font-family: "Italiana", serif; fill: currentColor; }
+.ha-arc .star { fill: #c9a36a; }
+.ha-side { position: absolute; top: 50%; font: 17px "Pinyon Script", cursive; white-space: nowrap; }
+.ha-side.l { left: -13%; transform: translate(-50%, -50%) rotate(-90deg); }
+.ha-side.r { right: -13%; transform: translate(50%, -50%) rotate(90deg); }
+.ha-date { margin-top: 20px; font: 46px/1.1 "Italiana", serif; letter-spacing: .08em; }
+.ha-venue { margin-top: 10px; font: 400 12px "Jost", sans-serif; letter-spacing: .2em; }
+.ha-hall { width: 62%; margin-top: 16px; color: #66753a; opacity: .75; }
+
+/* 테마 — 올리브 (종이 청첩장 1번과 세트) */
+.theme-olive { --bg: #fbfaf4; --tint: #f1f1e6; --ink: #3a3d33; --sub: #85887a; --line: #dcdecb; --accent: #66753a; --serif: "Nanum Myeongjo", serif; --en: "Italiana", serif; background: #e9eadf; }
+.theme-olive .eyebrow { letter-spacing: .28em; }
+.theme-olive .env { background: #f7f7ef; }
+.theme-olive .env-text { color: #4d5636; }
+.theme-olive .env-text .n { font-family: "Italiana", serif; font-style: normal; font-size: 30px; letter-spacing: .1em; }
+.theme-olive .env-text .d { color: #7d8366; }
+.theme-olive .e-back { background: linear-gradient(#dcdccb, #e7e7da); }
+.theme-olive #wax stop:nth-child(1) { stop-color: #8f9c5a; }
+.theme-olive #wax stop:nth-child(2) { stop-color: #66753a; }
+.theme-olive #wax stop:nth-child(3) { stop-color: #4a5628; }
+.theme-olive .seal circle:first-of-type { stroke: #3c4520; }
+.theme-olive .seal circle:last-of-type { stroke: #c9d39a; }
+.theme-olive .seal text { fill: #36401b; }

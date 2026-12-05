@@ -83,6 +83,10 @@ def main():
     )
     make_og(names)
     stamp_version()
+    if (ROOT / "b" / "variant.js").exists():
+        sys.path.insert(0, str(ROOT / "tools"))
+        import make_variant
+        make_variant.main()
     print(f"완료: 사진 {len(gallery)}장")
 
 

@@ -20,13 +20,26 @@
   };
   const siteUrl = () => W.siteUrl || location.href.split("#")[0];
 
+  if (W.theme) document.body.classList.add("theme-" + W.theme);
+
   // 텍스트 채우기
   document.querySelectorAll("[data-f]").forEach((n) => { n.textContent = get(n.dataset.f) ?? ""; });
 
   // 사진
   const has = (n) => n && G.some((p) => p.src === n);
   const pick = (n, i) => (has(n) ? n : G[i] ? G[i].src : "");
-  $("#coverImg").src = img(pick(W.photos.cover, 0));
+  if (W.heroStyle === "card") {
+    $("#heroCard").hidden = false; $("#heroPhoto").hidden = true;
+    $("#heroCardImg").src = "images/" + (W.photos.heroCard || "design/hero.jpg");
+  } else if (W.heroStyle === "arch") {
+    $("#heroArch").hidden = false; $("#heroPhoto").hidden = true;
+    $("#heroArchImg").src = img(pick(W.photos.cover, 0));
+  } else if (W.heroStyle === "script") {
+    $("#heroScript").hidden = false; $("#heroPhoto").hidden = true;
+    $("#heroScriptImg").src = img(pick(W.photos.heroScript || W.photos.cover, 0));
+  } else {
+    $("#coverImg").src = img(pick(W.photos.cover, 0));
+  }
   $("#groomImg").src = img(pick(W.photos.groom, 1), true);
   $("#brideImg").src = img(pick(W.photos.bride, 2), true);
   $("#endingImg").src = img(pick(W.photos.ending, G.length - 1));
@@ -226,11 +239,56 @@
   }
 
   // 배경음악
+  let playBgm = () => {};
   if (W.bgm) {
     const audio = new Audio(); audio.preload = "none"; audio.src = W.bgm; audio.loop = true; audio.volume = 0.5;
     $("#bgmCredit").hidden = false;
     const b = $("#bgmBtn"); b.hidden = false; b.classList.add("off");
-    b.onclick = () => { if (audio.paused) { audio.play(); b.classList.remove("off"); } else { audio.pause(); b.classList.add("off"); } };
+    playBgm = () => audio.play().then(() => b.classList.remove("off")).catch(() => {});
+    b.onclick = () => { if (audio.paused) playBgm(); else { audio.pause(); b.classList.add("off"); } };
+  }
+
+  // 첫 진입 모션: 왁스 씰 봉투 → 첫 화면 카드가 올라와 그대로 펼쳐짐
+  const intro = $("#intro");
+  const seenKey = "opened:" + location.pathname;
+  if (W.intro !== false && !sessionStorage.getItem(seenKey)) {
+    intro.hidden = false;
+    document.body.classList.add("intro-on");
+    window.scrollTo(0, 0);
+    const env = $("#env"), card = $("#envCard");
+    const hero = [...document.querySelectorAll(".page > section")].find((n) => !n.hidden);
+    const clone = hero.cloneNode(true);
+    clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    clone.removeAttribute("id");
+    clone.classList.remove("reveal");
+    card.append(clone);
+    const box = $(".e-back");
+    const fit = () => {
+      const w = env.clientWidth, h = env.clientHeight, hh = hero.offsetHeight || h, s = 0.72;
+      const eTop = box.offsetTop, eH = box.offsetHeight;
+      card.style.width = w + "px"; card.style.height = hh + "px";
+      clone.style.height = hh + "px";
+      card.style.setProperty("--s", s);
+      card.style.setProperty("--x", (w * (1 - s)) / 2 + "px");
+      card.style.setProperty("--y0", eTop + eH * 0.05 + "px");
+      card.style.setProperty("--y1", Math.max(h * 0.06, eTop + eH * 0.93 - hh * s) + "px");
+      $("#envClip").style.setProperty("--cb", h - (eTop + eH) + "px");
+    };
+    fit();
+    addEventListener("resize", fit);
+    const open = () => {
+      if (intro.classList.contains("open")) return;
+      intro.classList.add("open");
+      sessionStorage.setItem(seenKey, "1");
+      if (W.bgmOnOpen) playBgm();
+      setTimeout(() => intro.classList.add("expand"), 2250);
+      setTimeout(() => { document.body.classList.remove("intro-on"); intro.classList.add("done"); }, 3250);
+      setTimeout(() => { removeEventListener("resize", fit); intro.remove(); }, 3700);
+    };
+    env.addEventListener("click", open);
+    env.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  } else {
+    intro.remove();
   }
 
   // 스크롤 등장 효과

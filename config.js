@@ -74,6 +74,8 @@ window.WEDDING = {
     ],
     bride: [
       { role: "신부", name: "이은송", bank: "신한은행", number: "110-526-220093" },
+      { role: "신부 아버지", name: "이동규", bank: "하나은행", number: "319-890433-91407" },
+      { role: "신부 어머니", name: "정현아", bank: "하나은행", number: "739-910010-27808" },
     ],
   },
 

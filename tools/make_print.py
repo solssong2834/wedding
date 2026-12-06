@@ -12,7 +12,7 @@ OUT = ROOT / "print" / "versions"
 OUT.mkdir(parents=True, exist_ok=True)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 URL = "https://solssong2834.github.io/wedding/"
-PHOTO = lambda n: f"../../사진/{n}.jpeg"
+PHOTO = lambda n: f"../photos/{n}.jpeg"  # 인쇄용 원본 사본 (사진/ 번호가 바뀌어도 그대로)
 
 GREETING = [["같은 봄날, 같은 길 위에 선 두 사람이", "평생을 함께 걸어가려 합니다."],
             ["저희의 첫걸음을 축복해 주시면", "더없는 기쁨으로 간직하겠습니다."]]

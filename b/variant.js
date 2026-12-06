@@ -3,4 +3,4 @@ Object.assign(window.WEDDING, {
   heroStyle: "arch",
   theme: "olive",
 });
-window.WEDDING.photos = Object.assign({}, window.WEDDING.photos, { cover: "02.jpg" });
+window.WEDDING.photos = Object.assign({}, window.WEDDING.photos, { cover: "01.jpg" });

@@ -26,7 +26,7 @@
   document.querySelectorAll("[data-f]").forEach((n) => { n.textContent = get(n.dataset.f) ?? ""; });
 
   // 사진
-  const has = (n) => n && G.some((p) => p.src === n);
+  const has = (n) => n && (G.some((p) => p.src === n) || (window.EXTRA_PHOTOS || []).includes(n));
   const pick = (n, i) => (has(n) ? n : G[i] ? G[i].src : "");
   if (W.heroStyle === "card") {
     $("#heroCard").hidden = false; $("#heroPhoto").hidden = true;

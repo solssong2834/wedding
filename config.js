@@ -54,16 +54,17 @@ window.WEDDING = {
   // 사진 설정 — 파일 이름은 images/ 폴더 기준 (tools/update_photos.py 실행 시 생성)
   // 첫 화면 디자인
   //   "card"   = 종이 청첩장 7번 디자인 이미지 (images/design/hero.jpg, tools/make_print.py 로 생성)
-  //   "script" = 필기체 Wedding + 19번 사진
+  //   "script" = 필기체 Wedding + 13번 사진
   //   "photo"  = 표지 사진(cover) 전체 화면 + 이름
   heroStyle: "photo",
 
   photos: {
-    heroScript: "19.jpg",
-    cover: "33.jpg",
-    groom: "47.jpg",
-    bride: "51.jpg",
-    ending: "55.jpg",
+    // cover·groom·bride·ending 은 사진/대표/ 폴더의 파일 (갤러리에는 안 나옴)
+    heroScript: "13.jpg",
+    cover: "cover.jpg",
+    groom: "groom.jpg",
+    bride: "bride.jpg",
+    ending: "ending.jpg",
   },
 
   // 마음 전하실 곳 — 계좌를 채우면 섹션이 나타납니다

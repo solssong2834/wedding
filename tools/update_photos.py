@@ -42,7 +42,7 @@ def main():
     srcs = sorted(p for p in SRC.iterdir() if p.suffix.lower() in EXTS)
     if not srcs:
         sys.exit("사진/ 폴더에 사진이 없습니다.")
-    names, gallery = set(), []
+    names, gallery, extras = set(), [], []
     for p in srcs:
         name = web_name(p)
         names.add(name)
@@ -61,6 +61,7 @@ def main():
         for p in sorted(x for x in extra.iterdir() if x.suffix.lower() in EXTS):
             name = web_name(p)
             names.add(name)
+            extras.append(name)
             big = OUT / name
             if not big.exists() or not (THUMB / name).exists() or manifest.get(name) != sig(p):
                 im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
@@ -78,7 +79,9 @@ def main():
     man_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=0), encoding="utf-8")
     (OUT / "gallery.js").write_text(
         "// 자동 생성 파일 — tools/update_photos.py 가 만듭니다. 직접 고치지 마세요.\n"
-        "window.GALLERY = " + json.dumps(gallery, ensure_ascii=False, indent=1) + ";\n",
+        "window.GALLERY = " + json.dumps(gallery, ensure_ascii=False, indent=1) + ";\n"
+        "// 사진/대표/ (갤러리에는 안 나오는 표지·신랑·신부 등)\n"
+        "window.EXTRA_PHOTOS = " + json.dumps(extras, ensure_ascii=False) + ";\n",
         encoding="utf-8",
     )
     make_og(names)

@@ -2,7 +2,13 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<style>html, body { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; }</style>
+<script>
+  // 확대·축소 막기 (아이폰 Safari 는 viewport 설정을 무시하므로 제스처를 직접 차단)
+  ["gesturestart", "gesturechange", "gestureend"].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+  document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+</script>
 <title>최락준 ♥ 이은송 결혼합니다</title>
 <meta name="description" content="2027년 5월 5일 수요일 오후 6시, 서울신라호텔 영빈관">
 <!-- 링크 미리보기 (카카오톡·문자). tools/set_url.py 가 주소를 채웁니다 -->
@@ -16,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Mrs+Saint+Delafield&family=Jost:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612061306">
+<link rel="stylesheet" href="style.css?v=202612071200">
 </head>
 <body>
 <!-- 첫 진입 모션: 봉투 열기 (config.js 의 intro: false 로 끌 수 있음) -->
@@ -233,8 +239,8 @@
 <button class="bgm" id="bgmBtn" hidden aria-label="배경음악">♪</button>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=202612061306"></script>
-<script src="images/gallery.js?v=202612061306"></script>
-<script src="app.js?v=202612061306"></script>
+<script src="config.js?v=202612071200"></script>
+<script src="images/gallery.js?v=202612071200"></script>
+<script src="app.js?v=202612071200"></script>
 </body>
 </html>
